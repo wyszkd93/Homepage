@@ -18,6 +18,7 @@ description: 사용자가 링크(GitHub 저장소, AI 뉴스, 블로그, 논문)
 | PostgreSQL | https://www.postgresql.org/news.rss | ✅ |
 | GitHub 새 인기 저장소 | `https://api.github.com/search/repositories?q=topic:<주제>+created:>YYYY-MM-DD+stars:>=200&sort=stars&order=desc&per_page=10` (주제: llm, ai-agent, mcp, claude, rag, vector-database, text-to-sql / 최근 7일) — trending 웹은 403 | ✅ API (비로그인 분당 10회 제한) |
 | GeekNews | https://news.hada.io/rss/news → https://feeds.feedburner.com/geeknews-feed (웹 페이지는 403) | ✅ RSS (Atom) |
+| Hacker News 상위글 | 상위글(프런트페이지): `https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=20` . 주제 검색: `https://hn.algolia.com/api/v1/search?query=<키워드>&tags=story&numericFilters=created_at_i>$(date -d '2 days ago' +%s)&hitsPerPage=20` (응답 hits의 `title`·`url`·`points`·`num_comments` 사용). AI 관련 글만 후보로, 링크된 **원문**(GitHub 저장소는 git clone, 허용된 뉴스·블로그는 og:description)을 읽고 우리 식으로 씀. 원문 호스트가 허용 목록에 없어 막히면 건너뜀. 이미 올린 url과 중복 제외 | ✅ Algolia API (2026-11-30 허용) |
 | Oracle 블로그 | blogs.oracle.com (Akamai 403) | ❌ 사이트가 봇 차단 |
 
 ## DB 탭 (2026-11-09 추가)
